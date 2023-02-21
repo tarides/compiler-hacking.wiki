@@ -1,0 +1,3 @@
+We're hosting a casual hacking evening which will include some talks on the compiler, an introduction to building the compiler from sources and how to hack on it, and lots of time to spend hacking on the compiler. We welcome a range of experience, whether you just want to learn some basics or take on your own project. This is a great chance to meet OCaml compiler hackers and try new things, including working on current issues in the OCaml compiler! 
+
+The OCaml Compiler hacking day will take place at the Tarides office, at 25 City Road CB1 1DP, from 3 pm until late. We'll be providing pizza, snacks and some drinks. 
