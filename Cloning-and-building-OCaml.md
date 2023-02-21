@@ -1,1 +1,107 @@
-_TODO_
+The OCaml website has full instructions for installing `opam` in order to _get_ OCaml itself. These instructions are intended for actually building the compiler itself.
+
+Note that these instructions precis the full instructions in the `README`, `INSTALL` and `HACKING` documents in the root of the OCaml source distribution.
+
+## Machine preparation
+
+### **Native** Windows
+
+- `git` is best provided by [Git for Windows](https://gitforwindows.org/), rather than using Cygwin's
+- OCaml's build requires a Unix-like shell for which we use [Cygwin](https://www.cygwin.com/). You'll need to download `setup-x86_64.exe` and install it (usually to `C:\cygwin64`). Ensure you select at least the following packages: (it's easier to change package view to "Full" and use the Search):
+  - `autoconf`
+  - `make`
+  - `mingw64-x86_64-gcc-core` (**not** the main `gcc-core` package)
+- OCaml on Windows can either use GCC (an open source compiler suite from the GNU project) or Microsoft's Visual Studio 2015+. Note that at present, OCaml 5 cannot be built using Visual Studio, although there is a [Draft PR](https://github.com/ocaml/ocaml/pull/11835). If you want to try out OCaml 5 with MSVC, you must use [Visual Studio 2022 Preview](https://visualstudio.microsoft.com/vs/preview/). You don't need the full IDE, but these packages are required:
+  - Just-in-Time debugger - not compulsory, but recommended for hacking on the runtime!
+  - MSVC v143 - VS 2022 C++ x64/x86 build tools (Latest) - the precise name of this varies
+  - Windows 11 SDK (10.0.22000.0) - the precise version varies; pick the latest
+  - C++/CLI support for v143 build tools (Latest) - again, the precise version varies; needs to match the build tools
+
+### macOS
+
+- There are multiple ways of getting packages on macOS: the easiest is to install [Homebrew](https://brew.sh/) which will also ensure that you have the required Xcode  Command Line Tools for macOS.
+
+### Linux / WSL
+
+- OCaml requires `make` and `gcc`  which are provided by commands such as `sudo apt install build-essential git` or `dnf groupinstall "Development Tools"`
+
+## Cloning the repo
+
+It's not compulsory, but if you don't have a GitHub account, it's worth signing up for one. It's similarly not compulsory to fork the repository, but it's worth doing. Visit https://github.com/ocaml/ocaml and select the "Fork" (GitHub has [comprehensive documentation](https://docs.github.com/en/get-started/quickstart/fork-a-repo)).
+
+Having done this, you can now clone the repository to your machine:
+
+```
+git clone https://github.com/dra27/ocaml.git
+cd ocaml
+git remote add -f upstream https://github.com/ocaml/ocaml.git
+```
+
+If you're building on Windows, you also need to run:
+
+Replacing `dra27` with your GitHub ID. It's worth adding ocaml/ocaml as an addition Git "remote" so that you can easily pull in upstream changes which are made to the compiler.
+
+```
+git submodule update --init flexdll
+```
+
+## Building the compiler
+
+### Linux / macOS / WSL
+
+It should then be sufficient to run the following in your clone:
+
+```
+./configure
+make -j
+```
+
+Assuming both commands complete without error, you could run the test:
+
+```
+make -C testsuite all
+```
+
+(if you have GNU parallel, it's much faster to run `make -C testsuite parallel`)
+
+and you can access a toplevel for the compiler you just built by running
+
+```
+make -j runtop
+```
+
+Congratulation! You're ready to start hacking!
+
+### Windows
+
+You'll need to launch a Cygwin bash terminal, which usually means running `C:\cygwin64\bin\mintty -` (or using the shortcut if you allowed the installer to create one). If you're wanting to build with Visual Studio, this command must be run from an `x64 Native Tools Command Prompt` which the Visual Studio installer should have added to the Start Menu.
+
+You then need to navigate to your clone - `cd /cygdrive/c/...`.
+
+If you're compiling for Visual Studio, at this point it's necessary to run the following cryptic rune:
+
+```
+eval $(tools/msvs-promote-path)
+```
+
+which will adjust `PATH` so that Microsoft's linker appears first.
+
+Now you run `configure` as for Unix, but it needs an extra parameter. For the mingw-w64 (GCC) port:
+
+```
+./configure --host=x86_64-w64-mingw32
+```
+
+or the MSVC (Visual Studio) port:
+
+```
+./configure --host=x86_64-pc-windows
+```
+
+and then
+
+```
+make -j
+```
+
+The testsuite can be run as for the Unix port (except that GNU parallel has to be installed by hand, which is temporarily left as an exercise for the reader) and `make -j runtop` works in the same way.
