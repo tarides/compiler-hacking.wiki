@@ -14,6 +14,8 @@ Note that these instructions precis the full instructions in the [`README`](http
 
 ### **Native** Windows
 
+If you've not hacked on OCaml before, and you're after experimenting with the compiler itself, rather than hacking on Windows-related features, you may have a better time [enabling WSL on your machine](https://learn.microsoft.com/en-us/windows/wsl/install), installing Ubuntu in as a WSL2 distribution and following the Linux instructions.
+
 - `git` is best provided by [Git for Windows](https://gitforwindows.org/), rather than using Cygwin's
 - OCaml's build requires a Unix-like shell for which we use [Cygwin](https://www.cygwin.com/). You'll need to download `setup-x86_64.exe` and install it (usually to `C:\cygwin64`). Ensure you select at least the following packages: (it's easier to change package view to "Full" and use the Search):
   - `autoconf`
