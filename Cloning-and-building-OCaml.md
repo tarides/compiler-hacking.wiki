@@ -39,13 +39,15 @@ cd ocaml
 git remote add -f upstream https://github.com/ocaml/ocaml.git
 ```
 
-If you're building on Windows, you also need to run:
-
 Replacing `dra27` with your GitHub ID. It's worth adding ocaml/ocaml as an addition Git "remote" so that you can easily pull in upstream changes which are made to the compiler.
+
+If you're building on Windows, you also need to run:
 
 ```
 git submodule update --init flexdll
 ```
+
+which initialises an extra component required by the Windows ports of OCaml.
 
 ## Building the compiler
 
