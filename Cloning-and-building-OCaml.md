@@ -1,8 +1,16 @@
-The OCaml website has full instructions for installing `opam` in order to _get_ OCaml itself. These instructions are intended for actually building the compiler itself.
+The OCaml website has full instructions for installing `opam` in order to _get_ OCaml itself. These instructions are intended for actually _building_ the compiler.
 
-Note that these instructions precis the full instructions in the `README`, `INSTALL` and `HACKING` documents in the root of the OCaml source distribution.
+Note that these instructions precis the full instructions in the [`README`](https://github.com/ocaml/ocaml/blob/trunk/README.adoc), [`README.win32`](https://github.com/ocaml/ocaml/blob/trunk/README.win32.adoc), [`INSTALL`](https://github.com/ocaml/ocaml/blob/trunk/INSTALL.adoc) and [`HACKING`](https://github.com/ocaml/ocaml/blob/trunk/HACKING.adoc) documents in the root of the OCaml source distribution.
 
 ## Machine preparation
+
+### Linux / WSL
+
+- OCaml requires `make` and `gcc`  which are provided by commands such as `sudo apt install build-essential git` or `dnf groupinstall "Development Tools"`
+
+### macOS
+
+- There are multiple ways of getting packages on macOS: the easiest is to install [Homebrew](https://brew.sh/) which will also ensure that you have the required Xcode  Command Line Tools for macOS.
 
 ### **Native** Windows
 
@@ -16,14 +24,6 @@ Note that these instructions precis the full instructions in the `README`, `INST
   - MSVC v143 - VS 2022 C++ x64/x86 build tools (Latest) - the precise name of this varies
   - Windows 11 SDK (10.0.22000.0) - the precise version varies; pick the latest
   - C++/CLI support for v143 build tools (Latest) - again, the precise version varies; needs to match the build tools
-
-### macOS
-
-- There are multiple ways of getting packages on macOS: the easiest is to install [Homebrew](https://brew.sh/) which will also ensure that you have the required Xcode  Command Line Tools for macOS.
-
-### Linux / WSL
-
-- OCaml requires `make` and `gcc`  which are provided by commands such as `sudo apt install build-essential git` or `dnf groupinstall "Development Tools"`
 
 ## Cloning the repo
 
