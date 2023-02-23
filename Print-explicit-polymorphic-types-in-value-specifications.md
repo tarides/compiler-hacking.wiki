@@ -1,4 +1,3 @@
-# Print explicit polymorphic types in value specifications
 > 💡 If you're working on this project at a hacking event,
 > please put your name here: **xxx**
 * Expertise: ★★★☆☆

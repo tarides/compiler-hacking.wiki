@@ -1,5 +1,3 @@
-# Add a "with" syntax for patterns
-
 > 💡 If you're working on this project at a hacking event,
 > please put your name here: **xxx**
 
