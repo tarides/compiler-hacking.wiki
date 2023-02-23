@@ -5,6 +5,7 @@ Information for compiler hacking sessions hosted by Tarides. All the information
 ## Information
 
 - [[Cloning and building OCaml]]
+- [[Project Ideas]]
 
 ## Events
 
