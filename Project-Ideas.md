@@ -4,21 +4,23 @@ These are various project ideas and suggestions for things to explore. They're n
 
 If you're working on something at a hacking event, do please edit the wiki to add your name at the top of the issue just so that other people can see you are and possibly come and find you!
 
-- [[Local-type-definitions]] - upstreamable idea, and a good introduction to the parser and error message logic
-- [[Clearer-indexing-type-errors]] - that the error is extremely unclear is accepted upstream
-- [[Local-open-in-type-expressions]] - accepted feature suggestion upstream
-- [[Warning-on-polymorphic-comparison]] - an interesting idea to pursue, but polymorphic/monomorphic is an argument upstream!
-- [[Typed-external-declarations]] - upstreamable idea, and a good introduction to the parser and type checker
-- [[Interruptible-structural-equality-for-cyclic-data-structures]] - bug fix, good introduction to the runtime
-- [[More-ocamlobjinfo-info]] - good project for exploring file formats and data structures; more likely to yield an external tool than an upstream submission
-- [[Propagating-information]] - good project for exploring file formats and data structures and `Dynlink`. Possibly suitable for upstreaming, but more an exercise
 - [[Add-a-format-specifier-for-bytes]] - accepted feature suggestion upstream
 - [[Add representation sub-typing|Add-representation-subtyping]] - good project for exploring the value representation and the type checker. Possibly contentious upstream on compatibility grounds, as it would absolutely fix the value representation for types.
-- [[Add top-level directives for some more compiler options|Add-toplevel-directives-for-some-more-compiler-options]] - nice exercise exploring the toplevel and compiler driver command line options, not likely to be upstreamable
-- [[Disambiguating-version-of-dsource]] - potentially very useful upstreamable and a good introduction to the parse tree and warning machinery
 - [[Add support for @tailrec annotations|Add support for tailrec annotations]] - upstreamble idea, and a good introduction to attributes and parse tree re-writing
-- [[Print explicit polymorphic types in value specifications|Print explicit polymorphic types in value specifications]] - might be contentious upstream, but a good introduction to looking at the type checker and various parts of the printing machinery
+- [[Add top-level directives for some more compiler options|Add-toplevel-directives-for-some-more-compiler-options]] - nice exercise exploring the toplevel and compiler driver command line options, not likely to be upstreamable
 - [[Archive manipulation tool|Archive manipulation tool]] - another good introduction to file formats and compiler-libs; more likely to be a separate utility, purely on maintenance grounds
+- [[Clearer-indexing-type-errors]] - that the error is extremely unclear is accepted upstream
+- [[Disambiguating-version-of-dsource]] - potentially very useful upstreamable and a good introduction to the parse tree and warning machinery
+- [[Dune-build-of-the-compiler]]
+- [[Interruptible-structural-equality-for-cyclic-data-structures]] - bug fix, good introduction to the runtime
+- [[Local-open-in-type-expressions]] - accepted feature suggestion upstream
+- [[Local-type-definitions]] - upstreamable idea, and a good introduction to the parser and error message logic
+- [[More-ocamlobjinfo-info]] - good project for exploring file formats and data structures; more likely to yield an external tool than an upstream submission
+- [[Print explicit polymorphic types in value specifications|Print explicit polymorphic types in value specifications]] - might be contentious upstream, but a good introduction to looking at the type checker and various parts of the printing machinery
+- [[Propagating-information]] - good project for exploring file formats and data structures and `Dynlink`. Possibly suitable for upstreaming, but more an exercise
+- [[Restore-lintapidiff]] - useful upstream project, and a good introduction to compiler-libs and git branch management
 - [[Shrinkwrap optimisation for native code|Shrinkwrap optimisation for native code]]
+- [[Typed-external-declarations]] - upstreamable idea, and a good introduction to the parser and type checker
+- [[Warning-on-polymorphic-comparison]] - an interesting idea to pursue, but polymorphic/monomorphic is an argument upstream!
 - [[Add a "with" syntax for patterns|Add a with syntax for patterns]] - large project idea
 - [[Value specifications in structures|Value specifications in structures]] - large project idea

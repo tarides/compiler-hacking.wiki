@@ -1,0 +1,6 @@
+> 💡 If you're working on this project at a hacking event,
+> please put your name here: **xxx**
+* Expertise: ★★☆☆☆
+* Time: ★★☆☆☆
+* What needs to be done:
+tools/lintapidiff wasn't being tested in CI until recently and had largely bit-rotted. The code has been brought back to a compilable state, but it would be good to update it and get it working in CI.
