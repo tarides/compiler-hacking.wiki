@@ -4,6 +4,10 @@ These are various project ideas and suggestions for things to explore. They're n
 
 If you're working on something at a hacking event, do please edit the wiki to add your name at the top of the issue just so that other people can see you are and possibly come and find you!
 
+- [[Warning-on-polymorphic-comparison]]
+- [[Typed-external-declarations]]
+- [[More-ocamlobjinfo-info]]
+- [[Propagating-information]]
 - [[Add-a-format-specifier-for-bytes]]
 - [[Add representation sub-typing|Add-representation-subtyping]]
 - [[Add top-level directives for some more compiler options|Add-toplevel-directives-for-some-more-compiler-options]]
