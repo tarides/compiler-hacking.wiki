@@ -4,8 +4,12 @@ These are various project ideas and suggestions for things to explore. They're n
 
 If you're working on something at a hacking event, do please edit the wiki to add your name at the top of the issue just so that other people can see you are and possibly come and find you!
 
+- [[Local-type-definitions]]
+- [[Clearer-indexing-type-errors]]
+- [[Local-open-in-type-expressions]]
 - [[Warning-on-polymorphic-comparison]]
 - [[Typed-external-declarations]]
+- [[Interruptible-structural-equality-for-cyclic-data-structures]]
 - [[More-ocamlobjinfo-info]]
 - [[Propagating-information]]
 - [[Add-a-format-specifier-for-bytes]]
