@@ -4,3 +4,5 @@
 * Time: ★★☆☆☆
 * What needs to be done:
 tools/lintapidiff wasn't being tested in CI until recently and had largely bit-rotted. The code has been brought back to a compilable state, but it would be good to update it and get it working in CI.
+
+`make lintapidiff` incorrectly prints `exception Thread.Exit was not seen in version 4.13.1`, although this exception was added exactly in that version.
