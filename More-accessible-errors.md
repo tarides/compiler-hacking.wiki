@@ -1,0 +1,18 @@
+> 💡 If you're working on this project at a hacking event,
+> please put your name here: **xxx**
+* Expertise: ★★☆☆☆
+* Time: ★★☆☆☆
+* What needs to be done:
+One common error message takes the form:
+
+```
+This expression has type ...
+```
+
+Although the expression is somehow highlighted, this way of conveying the information is not convenient for everybody, especially in braille it would be way easier if the error message would take the form:
+
+```
+The expression X has type Y
+```
+
+and to be enable this display as an alternative to highlighted output.
