@@ -50,3 +50,20 @@ Try 'ocamlopt --help' for more information.
 ```
 
 Try to extend the driver to support `-h` and then extend this to the other tools. Processing for the command line arguments begins in `Main_args`.
+
+### Exploring the pipeline
+
+An OCaml program goes through various stages:
+- Code is lexed and parsed to give the Parsetree
+- The Parsetree is typed to give the Typedtree
+- The Typedtree is compiled to Lambda
+- In bytecode, Lambda is then synthesised to bytecode operations for the VM
+- In nativecode, Lambda is converted to Cmm
+- Cmm-to-Cmm transformations (including flambda1) take place
+- Cmm is then transformed to Mach
+- Mach-to-Mach transformations take place
+- Finally, Mach is transformed to Assembler and passed to the architecture's assembler
+
+Both `ocamlc` and `ocamlopt` have various `-d` options (`dparsetree`, `-dtypedtree`, `-dlambda` etc.) which allow these various intermediate representations to be explored. Have a look at these various forms, initially with a simple "hello, world", but then moving on to programs with more than one module, for example comparing the implementation of a tail recursive list function with its non tail-recursive counterpart, etc.
+
+It's also worth trying to find the OCaml type representations of each of these intermediate representations in the source tree!
