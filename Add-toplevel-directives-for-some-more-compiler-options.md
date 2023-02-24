@@ -1,6 +1,7 @@
 > 💡 If you're working on this project at a hacking event,
 > please put your name here: **xxx**
-This is intended as an exercise, rather than necessarily as an upstreamable feature_
+
+_This is intended as an exercise, rather than necessarily as an upstreamable feature_
 * Expertise: ★☆☆☆☆
 * Time: ★☆☆☆☆
 * What need to be done: 
