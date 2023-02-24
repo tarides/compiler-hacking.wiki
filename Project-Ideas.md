@@ -67,3 +67,16 @@ An OCaml program goes through various stages:
 Both `ocamlc` and `ocamlopt` have various `-d` options (`dparsetree`, `-dtypedtree`, `-dlambda` etc.) which allow these various intermediate representations to be explored. Have a look at these various forms, initially with a simple "hello, world", but then moving on to programs with more than one module, for example comparing the implementation of a tail recursive list function with its non tail-recursive counterpart, etc.
 
 It's also worth trying to find the OCaml type representations of each of these intermediate representations in the source tree!
+
+### Moving primitives
+
+This exercise is definitely not something to try to upstream, but it should hopefully be a good way to explore the build system and hopefully gain some understanding of the interaction of the compiler with its runtime. The outline is intentionally incomplete - you'll almost certainly end up with a broken tree at some point! The various hacking guides in the tree may need consulting too!
+
+The target is to be able to include compilation timestamps in the various file formats (.cmx, .cmxa, .cmxs, .cmo, .cmi, .cma). There are various stages to go through:
+- Look at `Unix.gettimeofday` is implemented in the Unix library and "move" this primitive through the runtime. At the end of this, the runtime will have a primitive `caml_gettimeofday` with the same functionality as `caml_unix_gettimeofday` and this primitive should be exposed as `Sys.gettimeofday`.
+- Alter the compiler driver, so that `ocamlc -help`, et al all display the current time using `Sys.gettimeofday`
+- Start with native compilation, and update .cmx format to include the time the file was compiled
+- Extend this further so .cmxa and .cmxs include the _oldest_ timestamp of the modules being compiled
+- Now extend this to bytecode and update .cmi, .cmo and .cma
+- As an even further stretch goal, instead of using `Sys.gettimeofday`, implement `%start_time` as a 0-arity primitive (see `Lambda.compile_time_constant`)
+- Stretching even further, implement the primitive using `Translprim` by altering `Translprim.prim` instead
