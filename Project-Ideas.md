@@ -11,7 +11,7 @@ If you're working on something at a hacking event, do please edit the wiki to ad
 - [[Archive manipulation tool|Archive manipulation tool]] - another good introduction to file formats and compiler-libs; more likely to be a separate utility, purely on maintenance grounds
 - [[Clearer-indexing-type-errors]] - that the error is extremely unclear is accepted upstream
 - [[Disambiguating-version-of-dsource]] - potentially very useful upstreamable and a good introduction to the parse tree and warning machinery
-- [[Dune-build-of-the-compiler]]
+- [[Dune-build-of-the-compiler]] - very useful for working on the type-checker, but presently limited to 4.x
 - [[Interruptible-structural-equality-for-cyclic-data-structures]] - bug fix, good introduction to the runtime
 - [[Local-open-in-type-expressions]] - accepted feature suggestion upstream
 - [[Local-type-definitions]] - upstreamable idea, and a good introduction to the parser and error message logic
