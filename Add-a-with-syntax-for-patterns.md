@@ -1,5 +1,5 @@
 > 💡 If you're working on this project at a hacking event,
-> please put your name here: **xxx**
+> please put your name here: **@johnyob**
 
 _This is an old large project proposal from Jeremy Yallop._
 
