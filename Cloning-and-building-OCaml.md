@@ -21,7 +21,7 @@ If you've not hacked on OCaml before, and you're after experimenting with the co
   - `autoconf`
   - `make`
   - `mingw64-x86_64-gcc-core` (**not** the main `gcc-core` package)
-- OCaml on Windows can either use GCC (an open source compiler suite from the GNU project) or Microsoft's Visual Studio 2015+. Note that at present, OCaml 5 cannot be built using Visual Studio, although there is a [Draft PR](https://github.com/ocaml/ocaml/pull/11835). If you want to try out OCaml 5 with MSVC, you must use [Visual Studio 2022 Preview](https://visualstudio.microsoft.com/vs/preview/). You don't need the full IDE, but these packages are required:
+- OCaml on Windows can either use GCC (an open source compiler suite from the GNU project) or Microsoft's Visual Studio 2015+. Note that at present, OCaml 5 cannot be built using Visual Studio, although there is a [Draft PR](https://github.com/ocaml/ocaml/pull/11835). If you want to try out OCaml 5 with MSVC, you must use at least Visual Studio 2022 17.5. You don't need the full IDE, but these packages are required:
   - Just-in-Time debugger - not compulsory, but recommended for hacking on the runtime!
   - MSVC v143 - VS 2022 C++ x64/x86 build tools (Latest) - the precise name of this varies
   - Windows 11 SDK (10.0.22000.0) - the precise version varies; pick the latest
