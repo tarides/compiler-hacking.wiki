@@ -6,3 +6,11 @@
 tools/lintapidiff wasn't being tested in CI until recently and had largely bit-rotted. The code has been brought back to a compilable state, but it would be good to update it and get it working in CI.
 
 `make lintapidiff` incorrectly prints `exception Thread.Exit was not seen in version 4.13.1`, although this exception was added exactly in that version.
+
+Work in progress:
+https://github.com/edwintorok/ocaml/tree/lintapidiff
+https://github.com/edwintorok/ocaml/pull/1
+
+Stdlib.mli gives a lot of warnings due to some exceptions/identifiers being predefined (not in any .mli file) in earlier versions of the compiler.
+Discrepancies between *Labels and non-labels variants (common template now, but used to have different functions introduced in different versions in the past).
+
