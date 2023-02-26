@@ -5,7 +5,10 @@
 * What needs to be done:
 tools/lintapidiff wasn't being tested in CI until recently and had largely bit-rotted. The code has been brought back to a compilable state, but it would be good to update it and get it working in CI.
 
-`make lintapidiff` incorrectly prints `exception Thread.Exit was not seen in version 4.13.1`, although this exception was added exactly in that version.
+> `make lintapidiff` incorrectly prints `exception Thread.Exit was not seen in version 4.13.1`, although this exception was added exactly in that version.
+
+It got added in 4.14: https://github.com/ocaml/ocaml/commit/3ff3fcc0c741545bf561d56fd1c353809a062767
+I think I might've used the wrong 'git worktree' command (with just one path without also specifying what to check out, which created a 4.13.1 branch off trunk, confusing everything...)
 
 Work in progress:
 https://github.com/edwintorok/ocaml/tree/lintapidiff
