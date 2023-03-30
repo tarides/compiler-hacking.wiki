@@ -81,7 +81,6 @@ The target is to be able to include compilation timestamps in the various file f
 - [[Command-line-deprecations]] - more complicated manipulation of the command line parsers for the drivers
 - [[Command-line-pairings]] - good introduction to the driver interface, and potentially a good upstreamble refactoring
 - [[Disambiguating-version-of-dsource]] - potentially very useful upstreamable and a good introduction to the parse tree and warning machinery
-- [[Dune-build-of-the-compiler]] - very useful for working on the type-checker, but presently limited to 4.x
 - [[Interruptible-structural-equality-for-cyclic-data-structures]] - bug fix, good introduction to the runtime
 - [[Local-open-in-type-expressions]] - accepted feature suggestion upstream
 - [[Local-type-definitions]] - upstreamable idea, and a good introduction to the parser and error message logic
@@ -95,3 +94,7 @@ The target is to be able to include compilation timestamps in the various file f
 - [[Warning-on-polymorphic-comparison]] - an interesting idea to pursue, but polymorphic/monomorphic is an argument upstream!
 - [[Add a "with" syntax for patterns|Add a with syntax for patterns]] - large project idea
 - [[Value specifications in structures|Value specifications in structures]] - large project idea
+
+## Done during a previous hacking session
+
+- [[Dune-build-of-the-compiler]] - very useful for working on the type-checker, but presently limited to 4.x (upstreamed as [ocaml/ocaml#12040](https://github.com/ocaml/ocaml/pull/12040))
