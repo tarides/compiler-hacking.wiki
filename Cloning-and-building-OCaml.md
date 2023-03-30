@@ -1,16 +1,16 @@
-The OCaml website has full instructions for installing `opam` in order to _get_ OCaml itself. These instructions are intended for actually _building_ the compiler.
+The OCaml website has full instructions for installing `opam` in order to _get_ OCaml itself. The current instructions are intended for actually _building_ the compiler.
 
-Note that these instructions precis the full instructions in the [`README`](https://github.com/ocaml/ocaml/blob/trunk/README.adoc), [`README.win32`](https://github.com/ocaml/ocaml/blob/trunk/README.win32.adoc), [`INSTALL`](https://github.com/ocaml/ocaml/blob/trunk/INSTALL.adoc) and [`HACKING`](https://github.com/ocaml/ocaml/blob/trunk/HACKING.adoc) documents in the root of the OCaml source distribution.
+Note that these instructions expound the full instructions as found in the [`README`](https://github.com/ocaml/ocaml/blob/trunk/README.adoc), [`README.win32`](https://github.com/ocaml/ocaml/blob/trunk/README.win32.adoc), [`INSTALL`](https://github.com/ocaml/ocaml/blob/trunk/INSTALL.adoc) and [`HACKING`](https://github.com/ocaml/ocaml/blob/trunk/HACKING.adoc) documents at the root of the OCaml source distribution.
 
 ## Machine preparation
 
 ### Linux / WSL
 
-- OCaml requires `make` and `gcc`  which are provided by commands such as `sudo apt install build-essential git` or `dnf groupinstall "Development Tools"`
+- OCaml requires `make` and `gcc` which are provided by commands such as `sudo apt install build-essential git` or `dnf groupinstall "Development Tools"`
 
 ### macOS
 
-- There are multiple ways of getting packages on macOS: the easiest is to install [Homebrew](https://brew.sh/) which will also ensure that you have the required Xcode  Command Line Tools for macOS.
+- There are multiple ways of getting packages on macOS: the easiest is to install [Homebrew](https://brew.sh/) which will also ensure that you have the required Xcode command-line Tools for macOS.
 
 ### **Native** Windows
 
@@ -31,13 +31,26 @@ If you've not hacked on OCaml before, and you're after experimenting with the co
 
 It's not compulsory, but if you don't have a GitHub account, it's worth signing up for one. It's similarly not compulsory to fork the repository, but it's worth doing. Visit https://github.com/ocaml/ocaml and select the "Fork" (GitHub has [comprehensive documentation](https://docs.github.com/en/get-started/quickstart/fork-a-repo)).
 
-Having done this, you can now clone the repository to your machine:
+Having done this, you can now clone the repository to your machine, either through HTTPS:
 
 ```
 git clone https://github.com/dra27/ocaml.git
+```
+
+Or (recommended), if you have uploaded your ssh key go GitHub, through SSH:
+
+```
+git clone git@github.com:dra27/ocaml.git
+```
+
+Then:
+
+```
 cd ocaml
 git remote add -f upstream https://github.com/ocaml/ocaml.git
 ```
+
+(or its ssh-based counterpart)
 
 Replacing `dra27` with your GitHub ID. It's worth adding ocaml/ocaml as an addition Git "remote" so that you can easily pull in upstream changes which are made to the compiler.
 
@@ -60,7 +73,7 @@ It should then be sufficient to run the following in your clone:
 make -j
 ```
 
-Assuming both commands complete without error, you could run the test:
+Assuming both commands complete without error, you could run the testsuite:
 
 ```
 make -C testsuite all
@@ -73,6 +86,8 @@ and you can access a toplevel for the compiler you just built by running
 ```
 make -j runtop
 ```
+
+(if you were wondering, `-j` tells `make` how many jobs it is allowed to run in parallel. For running the toplevel this option will be helpful only for the first run where there might be things to compile but it shouldn't be very useful for further runs so you can save yourself the three characters.)
 
 Congratulation! You're ready to start hacking!
 
@@ -108,4 +123,4 @@ and then
 make -j
 ```
 
-The testsuite can be run as for the Unix port (except that GNU parallel has to be installed by hand, which is temporarily left as an exercise for the reader) and `make -j runtop` works in the same way.
+The testsuite can be run as for the Unix port (except that GNU parallel has to be installed by hand, which is temporarily left as an exercise for the reader) and `make -j runtop` works in the same way as on Linux.
