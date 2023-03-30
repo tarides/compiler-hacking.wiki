@@ -94,6 +94,8 @@ The target is to be able to include compilation timestamps in the various file f
 - [[Warning-on-polymorphic-comparison]] - an interesting idea to pursue, but polymorphic/monomorphic is an argument upstream!
 - [[Add a "with" syntax for patterns|Add a with syntax for patterns]] - large project idea
 - [[Value specifications in structures|Value specifications in structures]] - large project idea
+- [[Automatically insert source location|Automatically-insert-source-location]] - an implicit parameter replaced by the location of the application. Useful for logging and debugging.
+- [[Embed data|Embed static data in executables]] - embed data from a file into an executable, without processing the data. Fix complete exe bytecode having no debug information.
 
 ## Done during a previous hacking session
 
