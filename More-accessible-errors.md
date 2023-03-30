@@ -15,4 +15,4 @@ Although the expression is somehow highlighted, this way of conveying the inform
 The expression X has type Y
 ```
 
-and to be enable this display as an alternative to highlighted output.
+This display could be enabled as an elternative or an addition to the highlighted output.
