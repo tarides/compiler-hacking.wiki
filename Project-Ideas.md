@@ -6,7 +6,7 @@ If you're working on something at a hacking event, do please edit the wiki to ad
 
 ## Getting started
 
-These are a few suggestions of things to look at it which aren't projects per se, but as an exercise increase familiarity with the compiler and its build system.
+These are a few suggestions of things to look at which aren't projects per se, but as an exercise to increase familiarity with the compiler and its build system.
 
 If you're already a veteran at this, scroll on to the project suggestions at the bottom!
 
@@ -22,6 +22,7 @@ Begin with the classic `print_endline "Hello, world"` in `hello.ml`:
 OCaml's tools pre-date GNU conventions on command line arguments (as with GCC itself), and help is displayed with either `-help` or `--help`. For example:
 
 ```
+$ ./ocamlopt.opt -h
 ./ocamlopt.opt: unknown option '-h'.
 Usage: ocamlopt <options> <files>
 Try 'ocamlopt --help' for more information.
@@ -31,7 +32,7 @@ Try to extend the driver to support `-h` and then extend this to the other tools
 
 ### Exploring the pipeline
 
-An OCaml program goes through various stages:
+An OCaml program goes through various stages, each of them giving rise to an intermediate representation:
 - Code is lexed and parsed to give the Parsetree
 - The Parsetree is typed to give the Typedtree
 - The Typedtree is compiled to Lambda
@@ -45,6 +46,16 @@ An OCaml program goes through various stages:
 Both `ocamlc` and `ocamlopt` have various `-d` options (`dparsetree`, `-dtypedtree`, `-dlambda` etc.) which allow these various intermediate representations to be explored. Have a look at these various forms, initially with a simple "hello, world", but then moving on to programs with more than one module, for example comparing the implementation of a tail recursive list function with its non tail-recursive counterpart, etc.
 
 It's also worth trying to find the OCaml type representations of each of these intermediate representations in the source tree!
+
+A few other options you may want to experiment include:
+- `-nostdlib` is necessary so that the compiler does not try to use an already installed version of the standard library with which it might be incompatible
+- `-nopervasives` makes output programs smaller and may be useful when exploring intermediate representations
+- `-S` keeps intermediate assembly file
+- `-verbose` Print calls to external commands like the assembler, linker, etc.
+- `-pp` to pipe the sources through a preprocessor
+- `-ppx` to do likewise with the parsetree, a very important one
+
+In addition, look at `ocamlobjinfo` and `primreq` under `tools/`, see whether you can figure out what they do. Extra note: these two may want to be merged, ultimately.
 
 ### Moving primitives
 
@@ -84,4 +95,3 @@ The target is to be able to include compilation timestamps in the various file f
 - [[Warning-on-polymorphic-comparison]] - an interesting idea to pursue, but polymorphic/monomorphic is an argument upstream!
 - [[Add a "with" syntax for patterns|Add a with syntax for patterns]] - large project idea
 - [[Value specifications in structures|Value specifications in structures]] - large project idea
-
