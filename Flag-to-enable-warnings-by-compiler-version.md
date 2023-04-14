@@ -1,0 +1,5 @@
+https://github.com/ocaml/ocaml/issues/12183
+
+Common practice for the `-w` flag is to pass something like `+a-4-9-40`, thereby enabling all warnings except a chosen few. This is a pain when a new compiler version introduces a new warning, especially if the project also uses `-warn-error`, since if anything trips the new warning, the package fails to build at all with the new compiler. Current workarounds include having Dune ignore warnings altogether when building for release, which is unsettling.
+
+The crux is that `+a` is very useful but it is troublesome - its semantics changes with _every .x release_. A simple solution, then, would be to let the user pick which version they're enabling warnings for, say by writing `+a~5.1`. Then version 5.2 will simply remember which warnings 5.1 had and only enable those.
