@@ -96,6 +96,7 @@ The target is to be able to include compilation timestamps in the various file f
 - [[Value specifications in structures|Value specifications in structures]] - large project idea
 - [[Automatically insert source location|Automatically-insert-source-location]] - an implicit parameter replaced by the location of the application. Useful for logging and debugging.
 - [[Embed data|Embed static data in executables]] - embed data from a file into an executable, without processing the data. Fix complete exe bytecode having no debug information.
+- [[Flag to enable warnings by compiler version|Flag-to-enable-warnings-by-compiler-version]] - a variant of `-w +a` that selects only the warnings that a particular version enabled
 
 ## Done during a previous hacking session
 
