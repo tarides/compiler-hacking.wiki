@@ -1,5 +1,5 @@
 > 💡 If you're working on this project at a hacking event,
-> please put your name here: **xxx**
+> please put your name here: **@ndcroos**
 * Expertise: ★★☆☆☆
 * Time: ★★☆☆☆
 * What needs to be done:
